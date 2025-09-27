@@ -1,0 +1,55 @@
+{
+  "name": "x402-agentic-payment",
+  "version": "1.0.0",
+  "description": "x402 Agentic Payment project using Smart Account on Polygon Amoy",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev:server": "ts-node src/sellerServer.ts",
+    "dev:buyer": "ts-node src/buyerClient.ts",
+    "dev:demo": "ts-node src/demo.ts",
+    "dev:buyer-fetch": "ts-node -e \"import('./src/buyerClient.js').then(m => new m.X402BuyerClientFetch().makeRequest('http://localhost:4021/weather'))\"",
+    "dev:buyer-axios": "ts-node -e \"import('./src/buyerClient.js').then(m => new m.X402BuyerClientAxios().makeRequest('http://localhost:4021/weather'))\"",
+    "dev": "concurrently \"npm run dev:server\" \"timeout 5 && npm run dev:buyer\"",
+    "quickstart:demo": "concurrently \"npm run dev:server\" \"timeout 5 && npm run dev:demo\"",
+    "test:integration": "npm run dev",
+    "test": "echo \"x402 Quickstart Implementation - Run npm run quickstart:demo for full demo\""
+  },
+  "keywords": [
+    "x402",
+    "agentic-payments",
+    "polygon",
+    "smart-account",
+    "erc-3009"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@coinbase/x402": "^0.6.5",
+    "@modelcontextprotocol/sdk": "^1.18.2",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.1.14",
+    "@types/react-dom": "^19.1.9",
+    "ai": "^5.0.56",
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.4",
+    "express": "^4.21.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "viem": "^2.21.19",
+    "x402-axios": "^0.6.5",
+    "x402-express": "^0.6.5",
+    "x402-fetch": "^0.6.0",
+    "x402-mcp": "^0.1.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.7.4",
+    "concurrently": "^9.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2"
+  }
+}
