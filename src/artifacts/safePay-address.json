@@ -1,0 +1,7 @@
+{
+  "contractAddress": "0xfd253400E6B30684861133728C82167e8e665D61",
+  "network": {
+    "name": "sei",
+    "chainId": "1328"
+  }
+}
