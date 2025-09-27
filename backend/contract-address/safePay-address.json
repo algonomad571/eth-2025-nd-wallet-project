@@ -18,5 +18,10 @@
     "contractAddress": "0xde97e0707A81600db65228e72dC0D8256C7DCe5B",
     "chainId": "4801",
     "chainName": "world-test"
+  },
+  {
+    "contractAddress": "0x5e6c03E14002aF759680cd86ad4534D4b8FA0648",
+    "chainId": "296",
+    "chainName": "hedera-testnet"
   }
 ]
