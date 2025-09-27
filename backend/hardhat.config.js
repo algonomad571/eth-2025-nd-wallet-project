@@ -34,9 +34,9 @@ module.exports = {
     },
     // add hedera testnet
     "hedera-testnet": {
-      url: "https://testnet.hedera.com",
+      url: "https://testnet.hashio.io/api",
       accounts: [`0x${PRIVATE_KEY}`],
-      chainId: 28,
+      chainId: 296,
     },
     // add rootstock testnet
     "rootstock-testnet": {
