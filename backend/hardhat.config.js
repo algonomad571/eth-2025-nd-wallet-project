@@ -1,0 +1,64 @@
+require("@nomicfoundation/hardhat-toolbox");
+require("dotenv").config();
+
+const PRIVATE_KEY = process.env.PRIVATE_KEY;
+const SEPOLIA_RPC = process.env.SEPOLIA_RPC;
+
+if (!PRIVATE_KEY) {
+  console.error("Please set your PRIVATE_KEY in a .env file");
+  process.exit(1);
+}
+
+module.exports = {
+  solidity: {
+    version: "0.8.20",
+    settings: {
+      optimizer: {
+        enabled: true,
+        runs: 200,
+      },
+    },
+  },
+  networks: {
+    // add sei testnet
+    "sei-testnet": {
+      url: "https://evm-rpc-testnet.sei-apis.com",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 1328,
+    },
+    // add sepolia testnet
+    sepolia: {
+      url: `${SEPOLIA_RPC}`,
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 11155111,
+    },
+    // add hedera testnet
+    "hedera-testnet": {
+      url: "https://testnet.hedera.com",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 28,
+    },
+    // add rootstock testnet
+    "rootstock-testnet": {
+      url: "https://testnet.rootstock.com",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 30,
+    },
+    // add citera testnet
+    "citera-testnet": {
+      url: "https://rpc.testnet.citrea.xyz",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 5115,
+    },
+    // add world chain testnet
+    "world-test": {
+      url: "https://worldchain-sepolia.drpc.org",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 4801,
+    },
+  },
+  paths: {
+    sources: "./contracts",
+    artifacts: "./abi-safe-pay",
+  },
+};
