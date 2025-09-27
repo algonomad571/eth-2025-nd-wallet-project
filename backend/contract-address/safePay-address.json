@@ -28,5 +28,10 @@
     "contractAddress": "0xde97e0707A81600db65228e72dC0D8256C7DCe5B",
     "chainId": "545",
     "chainName": "flow-test"
+  },
+  {
+    "contractAddress": "0x0691B3cB298870211871B6B37bc3EB6a2E90e34F",
+    "chainId": "80002",
+    "chainName": "poly-test"
   }
 ]

@@ -62,6 +62,12 @@ module.exports = {
       accounts: [`0x${PRIVATE_KEY}`],
       chainId: 545,
     },
+    // add polygon pos
+    "poly-test": {
+      url: "https://rpc-amoy.polygon.technology",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 80002,
+    },
   },
   paths: {
     sources: "./contracts",
