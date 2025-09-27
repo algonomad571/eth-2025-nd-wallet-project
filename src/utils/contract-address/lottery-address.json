@@ -6,9 +6,11 @@
     "chainName": "flow-test"
   },
   {
-    "coinAddress": "0x7850Fbcafc68AE0D17c0ff5D58Fc0103d9f75f0A",
-    "lotteryAddress": "0x3aD3045d9342C73Ae7b84FdfD6A8465B8e3306BF",
+    "coinAddress": "0xCaC524BcA292aaade2DF8A05cC58F0a65B1B3bB9",
+    "lotteryAddress": "0x3720083e1A501867365A1Cf4F28B691c7288b675",
     "chainId": "11155111",
-    "chainName": "sepolia"
+    "chainName": "sepolia",
+    "tokenSymbol": "PYUSD",
+    "tokenDecimals": 6
   }
 ]

@@ -7,7 +7,7 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 contract ZeroLossLottery is Ownable {
     // State variables
     IERC20 public coin;
-    uint256 public ticketPrice = 1 * 10**18; // 1 COIN (with 18 decimals)
+    uint256 public ticketPrice = 1 * 10**6; // 1 PYUSD (with 6 decimals)
     uint256 public maxTicketsPerUser = 10;
     mapping(address => uint256) public tickets;
     address[] public participants;
