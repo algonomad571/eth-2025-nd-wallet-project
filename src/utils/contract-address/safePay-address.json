@@ -1,0 +1,22 @@
+[
+  {
+    "contractAddress": "0x1B575b8385E3799197F2B172Ea650ddC30a96638",
+    "chainId": "11155111",
+    "chainName": "sepolia"
+  },
+  {
+    "contractAddress": "0x2D20A07c97899bEcB7cC69accD241642A37addAe",
+    "chainId": "1328",
+    "chainName": "sei-testnet"
+  },
+  {
+    "contractAddress": "0xc45a643D84B8C3a79f9a9c09d886581E8ba03626",
+    "chainId": "5115",
+    "chainName": "citera-testnet"
+  },
+  {
+    "contractAddress": "0xde97e0707A81600db65228e72dC0D8256C7DCe5B",
+    "chainId": "4801",
+    "chainName": "world-test"
+  }
+]
