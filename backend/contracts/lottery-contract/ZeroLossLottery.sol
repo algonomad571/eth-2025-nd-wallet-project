@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.18;
 
-import "../../abi-lottery/@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import "../../abi-lottery/@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
 
 contract ZeroLossLottery is Ownable {
     // State variables
@@ -25,9 +25,11 @@ contract ZeroLossLottery is Ownable {
     event FundsClaimed(address user, uint256 refundAmount, uint256 prizeAmount);
     
     // Constructor now accepts the address of actual COIN on Sepolia
-    constructor(address _coinAddress) {
+    constructor(address _coinAddress) Ownable(msg.sender) {
         coin = IERC20(_coinAddress);
     }
+    
+    // Rest of the contract remains the same...
     
     // Function to buy lottery tickets
     function buyTickets(uint256 numTickets) external {

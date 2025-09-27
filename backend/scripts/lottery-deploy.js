@@ -40,14 +40,14 @@ async function main() {
     console.log(`Account balance: ${hre.ethers.formatEther(balance)}`);
 
     // Deploy Coin first
-    const Coin = await hre.ethers.getContractFactory("Coin");
+    const Coin = await hre.ethers.getContractFactory("contracts/lottery-contract/Coin.sol:Coin");
     const coin = await Coin.deploy();
     await coin.waitForDeployment();
     const coinAddress = await coin.getAddress();
     console.log(`Coin deployed to: ${coinAddress}`);
 
     // Deploy ZeroLossLottery using the Coin address
-    const ZeroLossLottery = await hre.ethers.getContractFactory("ZeroLossLottery");
+    const ZeroLossLottery = await hre.ethers.getContractFactory("contracts/lottery-contract/ZeroLossLottery.sol:ZeroLossLottery");
     const lottery = await ZeroLossLottery.deploy(coinAddress);
     await lottery.waitForDeployment();
     const lotteryAddress = await lottery.getAddress();

@@ -5,7 +5,7 @@ import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 
 contract Coin is ERC20, Ownable {
-    constructor() ERC20("Coin", "COIN") {
+    constructor() ERC20("Coin", "COIN") Ownable(msg.sender) {
         // Mint 10,000 COIN to the deployer
         _mint(msg.sender, 10000 * 10**18);
     }
