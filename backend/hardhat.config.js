@@ -68,6 +68,12 @@ module.exports = {
       accounts: [`0x${PRIVATE_KEY}`],
       chainId: 80002,
     },
+    // add to rootstock testnet
+    "rootstock-test": {
+      url: "https://public-node.testnet.rsk.co",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 31,
+    },
   },
   paths: {
     sources: "./contracts",
