@@ -19,7 +19,9 @@ const getContractAddresses = (chainId) => {
   }
   return {
     coinAddress: deployment.coinAddress,
-    lotteryAddress: deployment.lotteryAddress
+    lotteryAddress: deployment.lotteryAddress,
+    tokenDecimals: deployment.tokenDecimals || 18, // Default to 18 if not specified
+    tokenSymbol: deployment.tokenSymbol || 'COIN'
   };
 };
 
@@ -35,8 +37,7 @@ import ClaimFunds from "./ClaimFunds";
 import ZeroLossLotteryABI from "../../artifacts/contracts/ZeroLossLottery.sol/ZeroLossLottery.json";
 import MockCoinABI from "../../artifacts/contracts/Coin.sol/Coin.json";
 
-// COIN token has 18 decimals
-const COIN_DECIMALS = 18;
+// Token decimals are now handled dynamically based on the network
 function potHome() {
   // Wagmi hooks
   const { address, isConnected, chain } = useAccount();
@@ -61,7 +62,9 @@ function potHome() {
   // Contract addresses state
   const [contractAddrs, setContractAddrs] = useState({
     lotteryAddress: null,
-    coinAddress: null
+    coinAddress: null,
+    tokenDecimals: 18,
+    tokenSymbol: 'COIN'
   });
 
   // Update contract addresses when chain changes
@@ -72,7 +75,7 @@ function potHome() {
         setContractAddrs(addresses);
       } catch (error) {
         console.error("Error loading contract addresses:", error.message);
-        setContractAddrs({ lotteryAddress: null, coinAddress: null });
+        setContractAddrs({ lotteryAddress: null, coinAddress: null, tokenDecimals: 18, tokenSymbol: 'COIN' });
       }
     }
   }, [chain?.id]);
@@ -95,14 +98,14 @@ function potHome() {
     }
   }, [owner, address]);
 
-  // Helper function to format COIN amounts (18 decimals)
+  // Helper function to format token amounts (dynamic decimals)
   const formatCoin = (amount) => {
-    return formatUnits(amount, COIN_DECIMALS);
+    return formatUnits(amount, contractAddrs.tokenDecimals);
   };
 
-  // Helper function to parse COIN amounts (18 decimals)
+  // Helper function to parse token amounts (dynamic decimals)
   const parseCoin = (amount) => {
-    return parseUnits(amount.toString(), COIN_DECIMALS);
+    return parseUnits(amount.toString(), contractAddrs.tokenDecimals);
   };
 
   // Read contract data using wagmi
@@ -257,6 +260,8 @@ function potHome() {
             lotteryData={lotteryData}
             refreshData={refreshData}
             parseCoin={parseCoin}
+            tokenDecimals={contractAddrs.tokenDecimals}
+            tokenSymbol={contractAddrs.tokenSymbol}
           />
         );
       case "admin":
@@ -267,6 +272,8 @@ function potHome() {
             lotteryData={lotteryData}
             refreshData={refreshData}
             parseCoin={parseCoin}
+            tokenDecimals={contractAddrs.tokenDecimals}
+            tokenSymbol={contractAddrs.tokenSymbol}
           />
         ) : (
           <div className="error-message">
@@ -299,6 +306,7 @@ function potHome() {
         setPage={setPage}
         isOwner={isOwner}
         coinBalance={lotteryData.coinBalance}
+        tokenSymbol={contractAddrs.tokenSymbol}
       />
       <div className="container">{renderPage()}</div>
 
