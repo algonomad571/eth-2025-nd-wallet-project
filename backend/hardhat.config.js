@@ -56,6 +56,12 @@ module.exports = {
       accounts: [`0x${PRIVATE_KEY}`],
       chainId: 4801,
     },
+    // add to flow EVM testnet
+    "flow-test": {
+      url: "https://testnet.evm.nodes.onflow.org",
+      accounts: [`0x${PRIVATE_KEY}`],
+      chainId: 545,
+    },
   },
   paths: {
     sources: "./contracts",
