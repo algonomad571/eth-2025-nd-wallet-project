@@ -76,7 +76,7 @@ module.exports = {
     },
   },
   paths: {
-    sources: "./contracts",
-    artifacts: "./abi-safe-pay",
+    sources: "./contracts/lottery-contract",
+    artifacts: "./abi-lottery",
   },
 };
