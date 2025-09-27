@@ -9,7 +9,19 @@ import {
 } from "wagmi";
 import { formatUnits, parseUnits, getContract } from "viem";
 import "../../styles/zero-risk-pot/pot-home.css";
-import contractAddresses from "../../artifacts/lottery-addresses.json";
+import contractAddresses from "../../utils/contract-address/lottery-address.json";
+
+// Function to get contract addresses based on chainId
+const getContractAddresses = (chainId) => {
+  const deployment = contractAddresses.find(d => d.chainId === chainId.toString());
+  if (!deployment) {
+    throw new Error(`No contract deployment found for chain ID: ${chainId}`);
+  }
+  return {
+    coinAddress: deployment.coinAddress,
+    lotteryAddress: deployment.lotteryAddress
+  };
+};
 
 // Components
 import Navbar from "../../components/zero-risk-pot/Navbar";
@@ -25,7 +37,6 @@ import MockCoinABI from "../../artifacts/contracts/Coin.sol/Coin.json";
 
 // COIN token has 18 decimals
 const COIN_DECIMALS = 18;
-const POLYGON_TESTNET_CHAIN_ID = 80002;
 function potHome() {
   // Wagmi hooks
   const { address, isConnected, chain } = useAccount();
@@ -47,19 +58,34 @@ function potHome() {
     secondWinner: "",
   });
 
-  // Contract addresses
-  const lotteryAddress = contractAddresses.ZeroLossLottery;
-  const coinAddress = contractAddresses.Coin;
+  // Contract addresses state
+  const [contractAddrs, setContractAddrs] = useState({
+    lotteryAddress: null,
+    coinAddress: null
+  });
+
+  // Update contract addresses when chain changes
+  useEffect(() => {
+    if (chain?.id) {
+      try {
+        const addresses = getContractAddresses(chain.id);
+        setContractAddrs(addresses);
+      } catch (error) {
+        console.error("Error loading contract addresses:", error.message);
+        setContractAddrs({ lotteryAddress: null, coinAddress: null });
+      }
+    }
+  }, [chain?.id]);
 
 
   // Check if user is owner
   const { data: owner } = useReadContract({
-    address: lotteryAddress,
+    address: contractAddrs.lotteryAddress,
     abi: ZeroLossLotteryABI.abi,
     functionName: "owner",
     query: {
       enabled:
-        isConnected && !!address && chain?.id === POLYGON_TESTNET_CHAIN_ID,
+        isConnected && !!address && !!contractAddrs.lotteryAddress,
     },
   });
 
@@ -83,40 +109,40 @@ function potHome() {
   const { data: contractData, refetch: refetchData } = useReadContracts({
     contracts: [
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "totalTickets",
       },
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "interestPool",
       },
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "drawCompleted",
       },
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "tickets",
         args: [address],
       },
       {
-        address: coinAddress,
+        address: contractAddrs.coinAddress,
         abi: MockCoinABI.abi,
         functionName: "balanceOf",
         args: [address],
       },
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "isWinner",
         args: [address],
       },
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "hasClaimed",
         args: [address],
@@ -124,7 +150,7 @@ function potHome() {
     ],
     query: {
       enabled:
-        isConnected && !!address && chain?.id === POLYGON_TESTNET_CHAIN_ID,
+        isConnected && !!address && !!contractAddrs.lotteryAddress && !!contractAddrs.coinAddress,
     },
   });
 
@@ -132,13 +158,13 @@ function potHome() {
   const { data: winnersData } = useReadContracts({
     contracts: [
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "winners",
         args: [0],
       },
       {
-        address: lotteryAddress,
+        address: contractAddrs.lotteryAddress,
         abi: ZeroLossLotteryABI.abi,
         functionName: "winners",
         args: [1],
@@ -148,7 +174,7 @@ function potHome() {
       enabled:
         isConnected &&
         !!address &&
-        chain?.id === POLYGON_TESTNET_CHAIN_ID &&
+        !!contractAddrs.lotteryAddress &&
         contractData?.[2]?.result,
     },
   });
@@ -180,43 +206,43 @@ function potHome() {
 
   // Watch for contract events to refresh data
   useWatchContractEvent({
-    address: lotteryAddress,
+    address: contractAddrs.lotteryAddress,
     abi: ZeroLossLotteryABI.abi,
     eventName: "TicketsPurchased",
     onLogs() {
       refreshData();
     },
-    enabled: isConnected && chain?.id === POLYGON_TESTNET_CHAIN_ID,
+    enabled: isConnected && !!contractAddrs.lotteryAddress,
   });
 
   useWatchContractEvent({
-    address: lotteryAddress,
+    address: contractAddrs.lotteryAddress,
     abi: ZeroLossLotteryABI.abi,
     eventName: "InterestAdded",
     onLogs() {
       refreshData();
     },
-    enabled: isConnected && chain?.id === POLYGON_TESTNET_CHAIN_ID,
+    enabled: isConnected && !!contractAddrs.lotteryAddress,
   });
 
   useWatchContractEvent({
-    address: lotteryAddress,
+    address: contractAddrs.lotteryAddress,
     abi: ZeroLossLotteryABI.abi,
     eventName: "DrawCompleted",
     onLogs() {
       refreshData();
     },
-    enabled: isConnected && chain?.id === POLYGON_TESTNET_CHAIN_ID,
+    enabled: isConnected && !!contractAddrs.lotteryAddress,
   });
 
   useWatchContractEvent({
-    address: lotteryAddress,
+    address: contractAddrs.lotteryAddress,
     abi: ZeroLossLotteryABI.abi,
     eventName: "FundsClaimed",
     onLogs() {
       refreshData();
     },
-    enabled: isConnected && chain?.id === POLYGON_TESTNET_CHAIN_ID,
+    enabled: isConnected && !!contractAddrs.lotteryAddress,
   });
 
 
@@ -226,8 +252,8 @@ function potHome() {
       case "buy":
         return (
           <BuyTickets
-            lotteryAddress={lotteryAddress}
-            coinAddress={coinAddress}
+            lotteryAddress={contractAddrs.lotteryAddress}
+            coinAddress={contractAddrs.coinAddress}
             lotteryData={lotteryData}
             refreshData={refreshData}
             parseCoin={parseCoin}
@@ -236,8 +262,8 @@ function potHome() {
       case "admin":
         return isOwner ? (
           <AdminPanel
-            lotteryAddress={lotteryAddress}
-            coinAddress={coinAddress}
+            lotteryAddress={contractAddrs.lotteryAddress}
+            coinAddress={contractAddrs.coinAddress}
             lotteryData={lotteryData}
             refreshData={refreshData}
             parseCoin={parseCoin}
@@ -250,7 +276,7 @@ function potHome() {
       case "claim":
         return (
           <ClaimFunds
-            lotteryAddress={lotteryAddress}
+            lotteryAddress={contractAddrs.lotteryAddress}
             lotteryData={lotteryData}
             refreshData={refreshData}
           />

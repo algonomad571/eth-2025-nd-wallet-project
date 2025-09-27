@@ -1,0 +1,14 @@
+[
+  {
+    "coinAddress": "0xd2Cab77F7A111f77b2113Fb3CA5824db535D63e3",
+    "lotteryAddress": "0x5e6c03E14002aF759680cd86ad4534D4b8FA0648",
+    "chainId": "545",
+    "chainName": "flow-test"
+  },
+  {
+    "coinAddress": "0x7850Fbcafc68AE0D17c0ff5D58Fc0103d9f75f0A",
+    "lotteryAddress": "0x3aD3045d9342C73Ae7b84FdfD6A8465B8e3306BF",
+    "chainId": "11155111",
+    "chainName": "sepolia"
+  }
+]
